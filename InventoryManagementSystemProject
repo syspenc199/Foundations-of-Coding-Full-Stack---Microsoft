@@ -1,0 +1,191 @@
+using System;
+using System.Collections.Generic;
+
+public class HelloWorld
+{
+    public static List<int> Quantity = new List<int>{};
+    public static List<float> Price = new List<float>{};
+    public static List<string> Products = new List<string>{};
+
+    public static string WelcomeMessage = "\nWelcome to the Inventory Management System! Please select an option:\n1.View products\n2.Add new products\n3.Update stock of existing product\n4.Remove products\n5.Exit";
+
+    public static void Main(string[] args)
+    {
+        string userInput = "";
+
+        Console.WriteLine(WelcomeMessage);
+
+        while(true)
+        {
+            userInput = "";
+            userInput = Console.ReadLine();
+
+            switch(userInput)
+            {
+                case "1":
+                ViewProducts();
+                Console.WriteLine(WelcomeMessage);
+                break;
+
+                case "2":
+                AddProducts();
+                Console.WriteLine(WelcomeMessage);
+                break;
+
+                case "3":
+                UpdateStock();
+                Console.WriteLine(WelcomeMessage);
+                break;
+
+                case "4":
+                RemoveProduct();
+                Console.WriteLine(WelcomeMessage);
+                break;
+
+                case "5":
+                return;
+
+                default:
+                Console.WriteLine("Invalid Input!");
+                break;
+            }
+        }
+    }
+
+    public static void RemoveProduct()
+    {
+        string userInput = "";
+        int index;
+
+        if(Products.Count == 0)
+        {
+            Console.WriteLine("No products to remove");
+            return;
+        }
+
+        Console.WriteLine("Please enter the index of the product you wish to remove");
+        for(int i = 0; i < Products.Count; i++)
+        {
+            Console.WriteLine(i + ". " + Products[i]);
+        }
+        userInput = Console.ReadLine();
+
+        if(int.TryParse(userInput, out index) && index >= 0 && index < Products.Count)
+        {
+            Products.RemoveAt(index);
+            Quantity.RemoveAt(index);
+            Price.RemoveAt(index);
+            Console.WriteLine("Product successfully removed.");
+        }
+        else
+        {
+            Console.WriteLine("Invalid input!");
+        }
+    }
+
+    public static void UpdateStock()
+    {
+        string userInput = "";
+
+        if(Products.Count == 0)
+        {
+            Console.WriteLine("No products to update");
+            return;
+        }
+
+        Console.WriteLine("Please Enter the index of the product who's quantity you wish to update");
+
+        for(int i = 0; i < Products.Count; i++)
+        {
+            Console.WriteLine(i + ". " + Products[i]);
+        }
+        while(true)
+        {
+            userInput = Console.ReadLine();
+            int index;
+
+            if(int.TryParse(userInput, out index) && index < Products.Count && index >= 0)
+            {
+                Console.WriteLine("Please enter the new quantity amount: ");
+                userInput = Console.ReadLine();
+                int qty;
+                if(int.TryParse(userInput, out qty) && qty >= 0)
+                {
+                    Quantity[index] = qty;
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Invalid Quantity!");
+                    break;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Invalid Input!");
+                continue;
+            }
+        }
+    }
+
+    public static void ViewProducts()
+    {
+        if(Products.Count == 0)
+        {
+            Console.WriteLine("No products to display");
+            return;
+        }
+
+        Console.WriteLine("Name/Quantity/Price");
+
+        for(int i = 0; i < Products.Count; i++)
+        {
+            Console.WriteLine(Products[i] + "\t" + Quantity[i] + "\t$" + Price[i]);
+        }
+    }
+
+    public static void AddProducts()
+    {
+        string userInput;
+        int quantity;
+        float price;
+
+        Console.WriteLine("Please enter the name of the product you wish to add");
+        userInput = Console.ReadLine();
+        Products.Add(userInput);
+        
+        while(true)
+        {
+            userInput = "";
+            Console.WriteLine("Please enter the quantity of the product you wish to add.");
+            userInput = Console.ReadLine();
+
+            if(int.TryParse(userInput, out quantity))
+            {
+                Quantity.Add(quantity);
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Invalid quantity, please try again.");
+            }
+        }
+
+        while(true)
+        {
+            userInput = "";
+            Console.WriteLine("Please enter the price of the product you wish to add.");
+            userInput = Console.ReadLine();
+
+            if(float.TryParse(userInput, out price))
+            {
+                Price.Add(price);
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Invalid Price, please try again");
+            }
+        }
+    }
+}
